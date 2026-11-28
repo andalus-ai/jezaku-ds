@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../tokens/jz_colors.dart';
+
 /// Semantic color roles used in addition to Material's [ColorScheme].
 @immutable
 class JzThemeTokens extends ThemeExtension<JzThemeTokens> {
@@ -19,10 +21,27 @@ class JzThemeTokens extends ThemeExtension<JzThemeTokens> {
   final Color surfaceSubtle;
   final Color border;
 
+  /// Reads the active extension, with a brightness-aware fallback for custom themes.
   static JzThemeTokens of(BuildContext context) {
-    final tokens = Theme.of(context).extension<JzThemeTokens>();
-    assert(tokens != null, 'JzThemeTokens is missing from the active ThemeData.');
-    return tokens!;
+    final theme = Theme.of(context);
+    return theme.extension<JzThemeTokens>() ??
+        (theme.brightness == Brightness.dark
+            ? const JzThemeTokens(
+                success: Color(0xFF54D6A0),
+                warning: Color(0xFFFFC16B),
+                danger: Color(0xFFFF8998),
+                info: Color(0xFF8ABEFF),
+                surfaceSubtle: Color(0xFF242632),
+                border: Color(0xFF383A48),
+              )
+            : const JzThemeTokens(
+                success: JzColors.success,
+                warning: JzColors.warning,
+                danger: JzColors.danger,
+                info: JzColors.info,
+                surfaceSubtle: Color(0xFFF0F1F7),
+                border: Color(0xFFE2E4EC),
+              ));
   }
 
   @override
