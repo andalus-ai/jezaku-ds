@@ -32,10 +32,10 @@ class JzButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
+    final colors = Theme.of(context).colorScheme;
     final destructive = variant == JzButtonVariant.destructive;
     final foreground = destructive ? colors.error : colors.primary;
+    final filled = variant == JzButtonVariant.primary || destructive;
     final background = variant == JzButtonVariant.primary
         ? colors.primary
         : destructive
@@ -43,21 +43,18 @@ class JzButton extends StatelessWidget {
             : Colors.transparent;
 
     final style = ButtonStyle(
-      minimumSize: WidgetStatePropertyAll<Size>(_minimumSize),
-      padding: WidgetStatePropertyAll<EdgeInsetsGeometry>(_padding),
-      shape: WidgetStatePropertyAll<OutlinedBorder>(
+      minimumSize: MaterialStatePropertyAll<Size>(_minimumSize),
+      padding: MaterialStatePropertyAll<EdgeInsetsGeometry>(_padding),
+      shape: MaterialStatePropertyAll<OutlinedBorder>(
         RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(JzRadius.md),
         ),
       ),
-      foregroundColor: WidgetStatePropertyAll<Color>(
-        variant == JzButtonVariant.primary ||
-                variant == JzButtonVariant.destructive
-            ? colors.onPrimary
-            : foreground,
+      foregroundColor: MaterialStatePropertyAll<Color>(
+        filled ? (destructive ? colors.onError : colors.onPrimary) : foreground,
       ),
-      backgroundColor: WidgetStatePropertyAll<Color>(background),
-      side: WidgetStatePropertyAll<BorderSide>(
+      backgroundColor: MaterialStatePropertyAll<Color>(background),
+      side: MaterialStatePropertyAll<BorderSide>(
         variant == JzButtonVariant.outline
             ? BorderSide(color: colors.outline)
             : BorderSide.none,
@@ -70,10 +67,7 @@ class JzButton extends StatelessWidget {
           dimension: 16,
           child: CircularProgressIndicator(
             strokeWidth: 2,
-            color: variant == JzButtonVariant.primary ||
-                    variant == JzButtonVariant.destructive
-                ? colors.onPrimary
-                : foreground,
+            color: filled ? (destructive ? colors.onError : colors.onPrimary) : foreground,
           ),
         )
       else if (leading != null)
@@ -91,13 +85,15 @@ class JzButton extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: children,
     );
-
     final VoidCallback? callback = isLoading ? null : onPressed;
     final Widget button;
+
     if (variant == JzButtonVariant.text) {
       button = TextButton(
         onPressed: callback,
-        style: style.copyWith(backgroundColor: const WidgetStatePropertyAll(Colors.transparent)),
+        style: style.copyWith(
+          backgroundColor: const MaterialStatePropertyAll(Colors.transparent),
+        ),
         child: buttonChild,
       );
     } else if (variant == JzButtonVariant.outline ||
@@ -105,12 +101,12 @@ class JzButton extends StatelessWidget {
       button = OutlinedButton(
         onPressed: callback,
         style: style.copyWith(
-          backgroundColor: WidgetStatePropertyAll<Color>(
+          backgroundColor: MaterialStatePropertyAll<Color>(
             variant == JzButtonVariant.secondary
                 ? colors.secondaryContainer
                 : Colors.transparent,
           ),
-          foregroundColor: WidgetStatePropertyAll<Color>(
+          foregroundColor: MaterialStatePropertyAll<Color>(
             variant == JzButtonVariant.secondary
                 ? colors.onSecondaryContainer
                 : colors.primary,
@@ -126,10 +122,7 @@ class JzButton extends StatelessWidget {
       );
     }
 
-    return SizedBox(
-      width: expand ? double.infinity : null,
-      child: button,
-    );
+    return SizedBox(width: expand ? double.infinity : null, child: button);
   }
 
   Size get _minimumSize => switch (size) {
