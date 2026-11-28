@@ -25,11 +25,7 @@ class JzCard extends StatelessWidget {
     final theme = Theme.of(context);
     final shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(borderRadius ?? JzRadius.lg),
-      side: BorderSide(
-        color: theme.extension<dynamic>() is Object
-            ? theme.colorScheme.outlineVariant
-            : theme.colorScheme.outlineVariant,
-      ),
+      side: BorderSide(color: theme.colorScheme.outlineVariant),
     );
     return Material(
       color: color ?? theme.colorScheme.surface,
