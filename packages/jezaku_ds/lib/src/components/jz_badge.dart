@@ -27,19 +27,19 @@ class JzBadge extends StatelessWidget {
           theme.colorScheme.onSurface,
         ),
       JzBadgeVariant.success => (
-          tokens.success.withValues(alpha: 0.12),
+          tokens.success.withOpacity(0.12),
           tokens.success,
         ),
       JzBadgeVariant.warning => (
-          tokens.warning.withValues(alpha: 0.12),
+          tokens.warning.withOpacity(0.12),
           tokens.warning,
         ),
       JzBadgeVariant.danger => (
-          tokens.danger.withValues(alpha: 0.12),
+          tokens.danger.withOpacity(0.12),
           tokens.danger,
         ),
       JzBadgeVariant.info => (
-          tokens.info.withValues(alpha: 0.12),
+          tokens.info.withOpacity(0.12),
           tokens.info,
         ),
     };
