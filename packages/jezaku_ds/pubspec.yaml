@@ -1,0 +1,16 @@
+name: jezaku_ds
+description: Reusable Flutter design system for Jezaku and Andalus AI applications.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.1
