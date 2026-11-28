@@ -350,7 +350,10 @@ class _InputDemoState extends State<_InputDemo> {
             prefix: const Icon(Icons.place_outlined),
             suffix: IconButton(
               tooltip: 'Clear',
-              onPressed: _controller.clear,
+              onPressed: () {
+                _controller.clear();
+                setState(() {});
+              },
               icon: const Icon(Icons.close),
             ),
             onChanged: (_) => setState(() {}),
