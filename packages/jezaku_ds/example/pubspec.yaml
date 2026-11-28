@@ -1,0 +1,16 @@
+name: jezaku_ds_example
+description: Interactive component showcase for the Jezaku Design System.
+publish_to: none
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  jezaku_ds:
+    path: ..
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

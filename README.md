@@ -9,14 +9,18 @@ JzDS provides accessible design tokens, themes, and composable UI primitives. Th
 - `jezaku_ds`: platform-neutral Flutter design tokens, themes, and application UI components.
 - `jezaku_ds_ar`: planned optional spatial/AR presentation components built on top of `jezaku_ds`.
 
+## Component showcase
+
+Run the interactive example in [packages/jezaku_ds/example](packages/jezaku_ds/example/README.md) to review components in light and dark themes.
+
 ## Development
 
-See [AGENTS.md](AGENTS.md), [architecture](docs/architecture.md), and [component guidelines](docs/component-guidelines.md).
+See [AGENTS.md](AGENTS.md), [architecture](docs/architecture.md), [component guidelines](docs/component-guidelines.md), and the [showcase and adoption plan](docs/showcase-and-adoption.md).
 
 ## Compatibility
 
-The initial package targets Dart `>=3.2.0 <4.0.0`, matching the current Jezaku Flutter application constraint. Flutter SDK compatibility is determined by the package's Flutter dependency and CI matrix.
+The initial package targets Dart `>=3.2.0 <4.0.0`, matching the current Jezaku Flutter application constraint. Flutter SDK compatibility is validated through CI.
 
 ## Status
 
-The repository is being established. Public APIs are expected to evolve before the first stable `1.0.0` release.
+The package is pre-1.0. Public APIs are expected to evolve before the first stable release.
