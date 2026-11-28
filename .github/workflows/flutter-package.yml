@@ -1,0 +1,29 @@
+name: Flutter package
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'packages/jezaku_ds/**'
+      - '.github/workflows/flutter-package.yml'
+  pull_request:
+    paths:
+      - 'packages/jezaku_ds/**'
+      - '.github/workflows/flutter-package.yml'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/jezaku_ds
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed lib test
+      - run: flutter analyze
+      - run: flutter test
