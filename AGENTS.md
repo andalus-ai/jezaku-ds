@@ -11,7 +11,7 @@ These rules apply to this repository.
 ## Engineering
 1. Inspect package manifests, public exports, implementation, tests, and docs before changing APIs.
 2. Preserve Dart >=3.2 compatibility unless a documented decision changes it.
-3. Prefer Material 3 primitives and Flutter SDK APIs; avoid unnecessary dependencies.
+3. Prefer Material 3 primitives and Flutter SDK APIs; avoid unnecessary dependencies. Import Material from `package:material_ui/material_ui.dart`, never `package:flutter/material.dart`: the two define distinct types, and the consuming apps use `material_ui`, so a `flutter/material` `ThemeData` or `ThemeExtension` cannot be installed on their `MaterialApp`.
 4. Use semantic tokens. Do not introduce arbitrary per-component styling when a token exists.
 5. Components should expose useful customization without leaking implementation details.
 6. Include loading, disabled, error, empty, focus, and text-scaling behavior where relevant.
