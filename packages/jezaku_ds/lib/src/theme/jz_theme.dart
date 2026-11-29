@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../tokens/jz_colors.dart';
 import 'jz_theme_tokens.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Base palette. Prefer semantic roles from [ColorScheme] in application UI.
 abstract final class JzColors {

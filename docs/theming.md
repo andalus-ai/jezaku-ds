@@ -1,6 +1,6 @@
 # Theming
 
-JzDS uses Flutter Material 3 as its compatibility and accessibility foundation, with a Jz semantic theme extension for roles not represented by Material's ColorScheme.
+JzDS uses Material 3 from `package:material_ui` as its compatibility and accessibility foundation (applications must use `material_ui` too: its `ThemeData` and `ThemeExtension` are different types from `package:flutter/material.dart`'s), with a Jz semantic theme extension for roles not represented by Material's ColorScheme.
 
 Apply a theme at the application root:
 

@@ -15,7 +15,7 @@ Adjust the relative path to match the consuming application's checkout layout. A
 ## Usage
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:jezaku_ds/jezaku_ds.dart';
 
 MaterialApp(
